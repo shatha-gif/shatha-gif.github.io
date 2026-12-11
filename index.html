@@ -363,7 +363,7 @@ main{position:relative}
 .hc-tools p{font-family:"JetBrains Mono",monospace;font-size:.8rem}
 .hc-cover{position:relative;height:clamp(150px,30vh,270px);border-radius:20px;overflow:hidden;border:2px solid var(--ink);box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .hc-cover:hover{transform:translateY(-6px) rotate(-1deg) scale(1.02)}
-.hc-cover a{display:block;width:100%;height:100%}
+.hc-cover a{display:block;position:relative;width:100%;height:100%;color:inherit;text-decoration:none}
 .hc-cover img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s ease}
 .hc-cover:hover img{transform:scale(1.04)}
 .hc-desc{color:var(--ink-soft);font-size:.93rem}
@@ -762,7 +762,7 @@ PROJECTS.forEach((p,i)=>{
   const title=p.link?`<a class="plink" href="${p.link}" target="_blank" rel="noopener">${p.title} <span>↗</span></a>`:p.title;
   el.innerHTML=`<div class="hc-top"><span class="hc-num">${String(i+1).padStart(2,'0')}</span><div class="hc-title"><h3>${title}</h3><span class="hc-cat">${p.category||''}</span></div></div>
     <div class="hc-tools"><b>Tools and features</b><p>${p.stack.join(', ')}</p></div>
-    <div class="hc-cover">${COVERS[p.cover]||(p.image?`${p.link?`<a href="${p.link}" target="_blank" rel="noopener" aria-label="Open ${p.title.replace(/<[^>]+>/g,"")}">`:''}<img src="${p.image}" alt="Screenshot of ${p.title.replace(/<[^>]+>/g,"")}" loading="lazy">${p.link?'</a>':''}`:'')}</div><p class="hc-desc">${p.desc}</p>${pts}`;
+    <div class="hc-cover">${(()=>{const name=p.title.replace(/<[^>]+>/g,""),inner=COVERS[p.cover]||(p.image?`<img src="${p.image}" alt="Screenshot of ${name}" loading="lazy">`:'');return p.link&&inner?`<a class="hc-link" href="${p.link}" target="_blank" rel="noopener" aria-label="Open ${name}">${inner}</a>`:inner})()}</div><p class="hc-desc">${p.desc}</p>${pts}`;
   projGrid.appendChild(el);
 });
 projGrid.insertAdjacentHTML('beforeend','<article class="hcard more"><div class="plus">＋</div><b>Next project loading…</b><span>New builds land here.</span></article>');
