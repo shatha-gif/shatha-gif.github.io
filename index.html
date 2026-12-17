@@ -347,39 +347,90 @@ main{position:relative}
 .reveal.in .sec-head h2 .ch{opacity:1;transform:none;filter:none}
 .reveal .sec-head h2{opacity:1!important;transform:none!important}
 
-/* ===== projects: pinned, slide sideways while scrolling ===== */
-.page.hpage{padding:0}
-.hpin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:74px max(16px,calc(50vw - 540px)) 26px}
-.hpin .sec-head{margin-bottom:22px}
-.htrack{display:flex;width:max-content;will-change:transform}
-.hcard{width:min(520px,84vw);padding:0 30px;border-left:2px dashed var(--line);display:flex;flex-direction:column;gap:12px;transform-origin:50% 60%}
-.hcard:first-child{border-left:none;padding-left:0}
-.hc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.hc-num{font:700 clamp(2.6rem,6vw,3.6rem)/1 Fredoka,sans-serif;color:var(--c,var(--purple))}
-.hc-title{text-align:right}
-.hc-title h3{font-size:1.15rem;line-height:1.25}
-.hc-cat{font-weight:800;font-size:.8rem;color:var(--ink-soft)}
-.hc-tools b{display:block;font:600 .72rem "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
-.hc-tools p{font-family:"JetBrains Mono",monospace;font-size:.8rem}
-.hc-cover{position:relative;height:clamp(150px,30vh,270px);border-radius:20px;overflow:hidden;border:2px solid var(--ink);box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.hc-cover:hover{transform:translateY(-6px) rotate(-1deg) scale(1.02)}
+/* ===== projects: one after another, cover beside text, alternating sides ===== */
+.plist{display:flex;flex-direction:column;gap:clamp(56px,8vw,104px);margin-top:10px}
+.prow{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(22px,4vw,52px);align-items:center}
+.prow:nth-child(even) .hc-cover{order:2}
+.p-body{display:flex;flex-direction:column;gap:12px;min-width:0}
+.p-meta{display:flex;align-items:center;gap:14px}
+.hc-num{font:700 clamp(2.4rem,5vw,3.4rem)/1 Fredoka,sans-serif;color:var(--c,var(--purple))}
+.hc-cat{font:700 .72rem "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);border:1.5px solid var(--line);border-radius:999px;padding:3px 10px}
+.p-body h3{font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.25}
+.hc-desc{color:var(--ink-soft);font-size:.98rem}
+.p-stack{display:flex;flex-wrap:wrap;gap:6px}
+.p-stack span{font:600 .72rem "JetBrains Mono",monospace;border:1.5px solid var(--line);border-radius:8px;padding:2px 8px;background:var(--card)}
+.hc-cover{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:2px solid var(--ink);box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.3,1.4,.5,1),box-shadow .3s}
+.hc-cover:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:0 16px 0 rgba(43,35,64,.14)}
+.prow:nth-child(even) .hc-cover:hover{transform:translateY(-6px) rotate(.8deg)}
 .hc-cover a{display:block;position:relative;width:100%;height:100%;color:inherit;text-decoration:none}
-.hc-cover img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s ease}
-.hc-cover:hover img{transform:scale(1.04)}
-.hc-desc{color:var(--ink-soft);font-size:.93rem}
-.hcard details{max-height:24vh;overflow:auto}
-.hcard.more{justify-content:center;align-items:center;text-align:center;color:var(--ink-soft);gap:6px}
-.hcard.more .plus{font:600 3rem Fredoka,sans-serif;width:96px;height:96px;border:2px dashed var(--ink-soft);border-radius:24px;display:grid;place-items:center;animation:bob 3s ease-in-out infinite}
-@media (max-width:600px),(max-height:820px){.hpin{padding-top:66px;padding-bottom:16px}.hpin .sec-head{margin-bottom:12px}.hc-cover{height:clamp(130px,22vh,200px)}.hcard{gap:9px}.hcard details{max-height:16vh}.hc-desc{font-size:.86rem}}
-@media (max-width:600px){.hpin .sec-head p{display:none}.hc-title h3{font-size:1rem}}
-.hprog{height:6px;border-radius:6px;background:var(--line);margin-top:22px;overflow:hidden}
-.hprog i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--yellow),var(--green),var(--blue),var(--purple))}
+.prow.more{display:flex;justify-content:center;align-items:center;gap:14px;border:2px dashed var(--line);border-radius:22px;padding:26px;color:var(--ink-soft);text-align:center}
+.prow.more .plus{font:600 2rem Fredoka,sans-serif;width:56px;height:56px;border:2px dashed var(--ink-soft);border-radius:16px;display:grid;place-items:center}
+@media (max-width:860px){.prow{grid-template-columns:1fr}.prow:nth-child(even) .hc-cover{order:0}}
+
+/* ===== one cover style for every project ===== */
+.hc-cover .cv{position:absolute;inset:0;overflow:hidden;color:#e7ecf3;
+  background-color:#1c2338;
+  background-image:radial-gradient(70% 80% at 88% 0%,color-mix(in srgb,var(--ac,#7dd3a8) 30%,transparent),transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:auto,18px 18px}
+.hc-cover .cv-mdid::before,.hc-cover .cv-mdid::after{display:none}
+.hc-cover .cv .cv-tag,.hc-cover .cv .git-tag,.hc-cover .cv .al-tag,.hc-cover .cv .wm-tag,.hc-cover .cv .md-tag{position:absolute;left:auto;right:5%;bottom:3.5%;z-index:3;
+  font:700 .6rem "JetBrains Mono",monospace;letter-spacing:.14em;color:#0f1424;background:var(--ac,#7dd3a8);border-radius:999px;padding:3px 10px;opacity:1}
+.hc-cover .cv .cv-what{position:absolute;left:5%;top:5.5%;z-index:3;font:800 .72rem Nunito,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;backdrop-filter:blur(4px)}
+
+/* MyPlan cover: a weekly plan writes itself, then goes out as PDF / Word */
+.cv-plan .pl-sheet{position:absolute;left:6%;right:30%;top:17%;bottom:15%;background:#fff;border-radius:12px;padding:8px 9px;color:#1c2338;box-shadow:0 10px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px}
+.cv-plan .pl-h{height:9px;border-radius:5px;background:linear-gradient(90deg,#f6c344,#2fb38a);}
+.cv-plan .pl-t{font:800 .7rem "IBM Plex Sans Arabic",Nunito,sans-serif;color:#0f7a66;text-align:right}
+.cv-plan .pl-grid{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;direction:rtl}
+.cv-plan .pl-day{border:1px solid #e3e7ee;border-radius:6px;padding:5px;display:flex;flex-direction:column;gap:7px;background:#fafcfd}
+.cv-plan .pl-day b{font:800 .55rem "IBM Plex Sans Arabic",sans-serif;background:#0f7a66;color:#fff;border-radius:4px;text-align:center;padding:1px 0}
+.cv-plan .pl-day i{display:block;height:7px;border-radius:4px;background:#c3d7e0;width:var(--w);transform-origin:right;animation:plWrite 6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes plWrite{0%,6%{transform:scaleX(0)}16%,88%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.cv-plan .pl-out{position:absolute;right:6%;top:22%;display:flex;flex-direction:column;gap:9px}
+.cv-plan .pl-out span{font:800 .72rem Nunito,sans-serif;color:#fff;border-radius:10px;padding:7px 12px;box-shadow:0 8px 16px rgba(0,0,0,.3);animation:plPop 6s cubic-bezier(.3,1.6,.5,1) infinite;animation-delay:var(--d)}
+@keyframes plPop{0%,40%{opacity:0;transform:translateX(-24px) scale(.7)}50%,90%{opacity:1;transform:none}100%{opacity:0}}
+
+/* Little Learners cover: subject planets + a letter being traced */
+.cv-kids .kd-pl{position:absolute;width:var(--s);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 var(--f) Fredoka,"IBM Plex Sans Arabic",sans-serif;color:#fff;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.55),transparent 32%),var(--pc);box-shadow:0 0 24px color-mix(in srgb,var(--pc) 60%,transparent);animation:bob 4s ease-in-out infinite;animation-delay:var(--d)}
+.cv-kids .kd-pl.ring::after{content:"";position:absolute;inset:38% -28%;border:3px solid rgba(255,255,255,.55);border-radius:50%;transform:rotate(-14deg)}
+.cv-kids .kd-trace{position:absolute;right:6%;top:15%;width:38%;bottom:17%;background:#fff;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.35);display:grid;place-items:center}
+.cv-kids .kd-trace svg{width:78%;height:78%}
+.cv-kids .kd-trace .g{fill:none;stroke:#e4def5;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.cv-kids .kd-trace .t{fill:none;stroke:#9a7be0;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260;animation:kdTrace 5s ease-in-out infinite}
+.cv-kids .kd-trace .dot{fill:#f6c344;stroke:#fff;stroke-width:3}
+@keyframes kdTrace{0%,10%{stroke-dashoffset:260}55%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:260}}
+.cv-kids .kd-star{position:absolute;right:8%;top:8%;font:800 .72rem Nunito,sans-serif;background:#f6c344;color:#2b2340;border-radius:999px;padding:3px 9px;animation:plPop 5s cubic-bezier(.3,1.6,.5,1) infinite;--d:0s}
+
+/* ClassBoard cover: projector timer, name picker and noise meter */
+.cv-class .cb-timer{position:absolute;left:7%;top:18%;width:36%;aspect-ratio:1;display:grid;place-items:center}
+.cv-class .cb-timer svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.cv-class .cb-timer circle{fill:none;stroke-width:9}
+.cv-class .cb-timer .bg{stroke:rgba(255,255,255,.12)}
+.cv-class .cb-timer .fg{stroke:#f4b740;stroke-linecap:round;stroke-dasharray:283;animation:cbRing 8s linear infinite}
+@keyframes cbRing{from{stroke-dashoffset:0}to{stroke-dashoffset:283}}
+.cv-class .cb-timer b{font:700 clamp(1rem,2.6vw,1.6rem) "JetBrains Mono",monospace;color:#fff}
+.cv-class .cb-pick{position:absolute;right:7%;top:18%;width:42%;height:22%;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.35)}
+.cv-class .cb-pick div{height:100%;animation:cbSpin 4s cubic-bezier(.6,0,.2,1) infinite}
+.cv-class .cb-pick span{display:flex;align-items:center;justify-content:center;gap:6px;height:100%;font:800 .85rem Nunito,sans-serif;color:#2b2340}
+@keyframes cbSpin{0%,15%{transform:translateY(0)}35%,60%{transform:translateY(-100%)}80%,100%{transform:translateY(-200%)}}
+.cv-class .cb-noise{position:absolute;right:7%;top:48%;width:42%;height:26%;display:flex;align-items:flex-end;gap:5%}
+.cv-class .cb-noise i{flex:1;border-radius:4px 4px 2px 2px;background:var(--b);height:var(--h);animation:cbNoise 1.4s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes cbNoise{to{height:calc(var(--h) * .45)}}
+.cv-class .cb-lbl{position:absolute;right:7%;top:77%;font:700 .6rem Nunito,sans-serif;color:#aab4cc}
+
+/* Portfolio cover */
+.cv.cv-port{display:grid;place-items:center}
+.cv.cv-port .pf-code{position:absolute;left:8%;bottom:16%;font:600 .72rem "JetBrains Mono",monospace;color:#b9f3c9;background:#0b0f16;border-radius:10px;padding:7px 12px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.cv.cv-port .pf-code em{font-style:normal;color:#f6c344}
+
+@media (prefers-reduced-motion:reduce){.cv-plan .pl-day i,.cv-plan .pl-out span,.cv-kids .kd-trace .t,.cv-kids .kd-star,.cv-class .cb-pick div,.cv-class .cb-noise i,.cv-class .cb-timer .fg{animation:none;opacity:1;transform:none}.cv-kids .kd-trace .t{stroke-dashoffset:0}}
 
 /* cover: MyDigital ID style (the app's blue + green colours) */
 .cv-mdid{position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 10%,#3d8bff 0%,#0d63fe 35%,#0a3db4 70%,#082a7e 100%);color:#fff;overflow:hidden}
 .cv-mdid::before{content:"";position:absolute;inset:-40%;background:repeating-radial-gradient(circle at 70% 60%,rgba(255,255,255,.12) 0 1px,transparent 1px 28px);animation:spin 60s linear infinite}
 .cv-mdid::after{content:"";position:absolute;width:60%;height:70%;left:-10%;bottom:-30%;background:radial-gradient(circle,rgba(22,163,74,.75),transparent 65%);filter:blur(10px)}
-.md-phone{position:absolute;left:8%;top:12%;bottom:-18%;width:34%;min-width:120px;background:#fff;border-radius:22px;border:5px solid #0b1a3d;color:#0b1a3d;display:flex;flex-direction:column;align-items:center;padding:16px 10px;gap:6px;z-index:1;box-shadow:0 18px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}
+.md-phone{position:absolute;left:8%;top:17%;bottom:-18%;width:34%;min-width:120px;background:#fff;border-radius:22px;border:5px solid #0b1a3d;color:#0b1a3d;display:flex;flex-direction:column;align-items:center;padding:16px 10px;gap:6px;z-index:1;box-shadow:0 18px 30px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}
 .md-phone b{font:700 .85rem Fredoka,sans-serif;color:#0d63fe}
 .md-phone small{font-size:.62rem;color:#5a6785;font-weight:700}
 .md-shield{width:46px;height:52px}
@@ -387,7 +438,7 @@ main{position:relative}
 .md-bars i{display:block;height:8px;border-radius:4px;background:var(--bc);width:var(--w);animation:barPulse 2.6s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes barPulse{50%{width:calc(var(--w) * .7)}}
 .md-bub{position:absolute;right:7%;z-index:1;background:rgba(255,255,255,.95);color:#0b1a3d;font:700 .78rem Nunito,sans-serif;padding:7px 12px;border-radius:14px 14px 14px 4px;box-shadow:0 8px 16px rgba(0,0,0,.25);animation:bubFloat 5s ease-in-out infinite}
-.md-bub.b1{top:14%;animation-delay:0s}.md-bub.b2{top:41%;right:16%;animation-delay:-1.6s}.md-bub.b3{top:68%;animation-delay:-3.2s}
+.md-bub.b1{top:20%;animation-delay:0s}.md-bub.b2{top:41%;right:16%;animation-delay:-1.6s}.md-bub.b3{top:68%;animation-delay:-3.2s}
 @keyframes bubFloat{50%{transform:translateY(-8px) rotate(-2deg)}}
 .md-tag{position:absolute;left:48%;bottom:12px;z-index:1;font:600 .68rem "JetBrains Mono",monospace;letter-spacing:.14em;opacity:.85}
 /* cover: portfolio */
@@ -396,7 +447,7 @@ main{position:relative}
 .cv-port .blk{animation:bob 3s ease-in-out infinite;animation-delay:calc(var(--i)*.2s)}
 /* GitSketch cover: a commit graph that branches and merges, plus a terminal line */
 .cv-git{position:absolute;inset:0;background:#1b2433;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
-.cv-git svg{position:absolute;left:4%;right:4%;top:8%;width:92%;height:62%}
+.cv-git svg{position:absolute;left:4%;right:4%;top:15%;width:92%;height:56%}
 .cv-git .ge{fill:none;stroke:#7dd3a8;stroke-width:4;stroke-linecap:round}
 .cv-git .ge.br{stroke:#8cc7ff}
 .cv-git .gn circle{fill:#7dd3a8;stroke:#1b2433;stroke-width:3}
@@ -415,7 +466,7 @@ main{position:relative}
 
 /* AlgoLab cover: shuffled bars that sort themselves, plus a step message */
 .cv-algo{position:absolute;inset:0;background:#1e2a3a;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
-.cv-algo .al-bars{position:absolute;left:9%;right:9%;top:10%;height:54%;display:flex;align-items:flex-end;gap:4%}
+.cv-algo .al-bars{position:absolute;left:9%;right:9%;top:17%;height:48%;display:flex;align-items:flex-end;gap:4%}
 .cv-algo .al-bars i{flex:1;border-radius:6px 6px 2px 2px;height:var(--a);background:#9fb0c6;animation:alSort 6s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes alSort{0%,12%{height:var(--a);background:#9fb0c6}22%{background:#f4b740}32%{background:#ff8a73}45%,88%{height:var(--b);background:#7dd3a8}100%{height:var(--a);background:#9fb0c6}}
 .cv-algo .al-msg{position:absolute;left:8%;right:8%;bottom:13%;background:#0b0f16;border-radius:10px;padding:7px 12px;font:600 .72rem "JetBrains Mono",monospace;color:#e7ecf3;box-shadow:0 8px 18px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden}
@@ -437,7 +488,7 @@ main{position:relative}
 @keyframes wmLine{0%,5%{stroke-dashoffset:120}14%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:120}}
 /* SQL Playground cover: a query runs and WHERE filters the rows */
 .cv-sql{position:absolute;inset:0;background:#1d2340;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
-.cv-sql .sq-q{position:absolute;left:7%;right:7%;top:7%;background:#0d0f1a;border-radius:10px;padding:7px 12px;font:600 .7rem "JetBrains Mono",monospace;color:#e8eaf6;white-space:nowrap;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.cv-sql .sq-q{position:absolute;left:7%;right:7%;top:17%;background:#0d0f1a;border-radius:10px;padding:7px 12px;font:600 .7rem "JetBrains Mono",monospace;color:#e8eaf6;white-space:nowrap;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35)}
 .cv-sql .sq-q b{color:#ff9e64}
 .cv-sql .sq-q .w{border-radius:4px;animation:sqW 6s infinite}
 .cv-sql .sq-t{position:absolute;left:7%;right:7%;top:30%;background:#fff;border-radius:10px;overflow:hidden;font:600 .62rem/1.35 "JetBrains Mono",monospace;color:#1d2340;box-shadow:0 8px 18px rgba(0,0,0,.3)}
@@ -638,12 +689,9 @@ html.lenis,html.lenis body{height:auto}
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects" class="page reveal hpage" data-name="Projects">
-    <div class="hpin" id="hpin">
-      <div class="sec-head"><span class="num">05</span><h2>My Projects</h2><p>Keep scrolling — the projects slide sideways →</p></div>
-      <div class="htrack" id="projGrid"></div>
-      <div class="hprog" aria-hidden="true"><i id="hprogBar"></i></div>
-    </div>
+  <section id="projects" class="page reveal" data-name="Projects">
+    <div class="sec-head"><span class="num">05</span><h2>My Projects</h2><p>Apps I designed and built: most of them are live, so click a cover or a title to try it.</p></div>
+    <div class="plist" id="projGrid"></div>
   </section>
 
   <!-- CONTACT -->
@@ -687,7 +735,7 @@ const PROJECTS = [
       "Turns a plan into a worksheet, a rubric (سلّم تقدير) or a message to parents.",
       "Arabic and English interface, Hijri + Gregorian dates, and user accounts that save your files."],
     stack:["JavaScript","HTML","CSS","i18n (AR/EN)","PDF & Word export","User accounts"],
-    category:"EdTech · Web app", image:"assets/projects/tahdiri.png", link:"https://myplan.shadhadev99.online/" },
+    category:"EdTech · Web app", cover:"myplan", link:"https://myplan.shadhadev99.online/" },
   { title:"Little Learners (<bdi>رواد الطفولة</bdi>) — Learning App for Kids",
     desc:"A live, bilingual learning app for children aged 3–12: each subject is a planet to explore, with letters, reading, maths and games, plus an assessment and a progress board.",
     points:[
@@ -697,7 +745,7 @@ const PROJECTS = [
       "Games: memory, number ordering and a 30-second maths race, with levels, stars and encouraging feedback.",
       "Child accounts and progress saved on the server (PHP + MySQL API), Arabic and English interface."],
     stack:["JavaScript","HTML Canvas","CSS","Web Audio / Speech","PHP","MySQL"],
-    category:"EdTech · Kids web app", image:"assets/projects/little-learners.jpg", link:"https://littlelearners.shadhadev99.online/" },
+    category:"EdTech · Kids web app", cover:"kids", link:"https://littlelearners.shadhadev99.online/" },
   { title:"ClassBoard (<bdi>لوحة الصف</bdi>) — Classroom Tools for the Big Screen",
     desc:"A live, bilingual toolkit a teacher opens on the projector during a lesson: eight classroom tools on one board, each one can fill the screen so the whole class can see it.",
     points:[
@@ -707,7 +755,7 @@ const PROJECTS = [
       "Noise meter that reads the microphone level in real time and flags loud moments; nothing is recorded or leaves the device.",
       "Work signals, dice, and today's date in Gregorian and Hijri; several classes, chalkboard theme, Arabic and English, and it works offline."],
     stack:["JavaScript","HTML","CSS","Web Audio API","getUserMedia","Service Worker (offline PWA)","i18n (AR/EN)"],
-    category:"EdTech · Classroom web app", image:"assets/projects/classboard.jpg", link:"https://classboard.shadhadev99.online/" },
+    category:"EdTech · Classroom web app", cover:"classboard", link:"https://classboard.shadhadev99.online/" },
   { title:"GitSketch (<bdi>Git بالرسم</bdi>) — Learn Git by Watching It Move",
     desc:"A live, bilingual Git simulator: learners type real Git commands in a terminal and watch the commit graph draw, branch and merge in front of them, with a plain-language note after every command.",
     points:[
@@ -774,24 +822,30 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
 
 const projGrid=document.getElementById('projGrid');
 const COVERS={
-  mydigital:`<div class="cv-mdid"><div class="md-phone"><svg class="md-shield" viewBox="0 0 46 52" fill="none" stroke="#0d63fe" stroke-width="2.6" stroke-linecap="round"><path d="M23 3 L41 10 V25 C41 37 33 45 23 49 C13 45 5 37 5 25 V10 Z" fill="#e8f0ff"/><path d="M16 27a7 7 0 0 1 14 0v3"/><path d="M19.5 27a3.5 3.5 0 0 1 7 0v6"/><path d="M23 27v8"/><path d="M13 23a10 10 0 0 1 20 0"/></svg><b>MyDigital ID</b><small>User feedback</small><div class="md-bars"><i style="--bc:#16a34a;--w:90%;--d:0s"></i><i style="--bc:#f6c344;--w:60%;--d:-.8s"></i><i style="--bc:#ef4444;--w:40%;--d:-1.6s"></i></div></div><span class="md-bub b1">😊 Positive</span><span class="md-bub b2">😐 Neutral</span><span class="md-bub b3">😠 Negative</span><span class="md-tag">SENTIMENT · NLP</span></div>`,
-  gitsketch:`<div class="cv-git"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet"><path class="ge" d="M30 110H120"/><path class="ge" d="M120 110H210"/><path class="ge br late" d="M120 110C160 110 160 45 200 45H270"/><path class="ge late2" d="M210 110H360"/><path class="ge br late2" d="M270 45C315 45 315 110 360 110"/><g class="gn"><circle cx="30" cy="110" r="15"/><text x="30" y="110">C0</text></g><g class="gn"><circle cx="120" cy="110" r="15"/><text x="120" y="110">C1</text></g><g class="gn"><circle cx="210" cy="110" r="15"/><text x="210" y="110">C2</text></g><g class="gn br late"><circle cx="200" cy="45" r="15"/><text x="200" y="45">C3</text></g><g class="gn br late"><circle cx="270" cy="45" r="15"/><text x="270" y="45">C4</text></g><g class="gn late2"><circle cx="360" cy="110" r="15"/><text x="360" y="110">C5</text></g><g class="gl late"><rect x="240" y="8" width="62" height="20" rx="7"/><text x="271" y="18">feature</text></g><g class="gl head late2"><rect x="322" y="62" width="76" height="20" rx="7"/><text x="360" y="72">HEAD→main</text></g></svg><div class="term"><b>main $</b> git merge feature<i></i></div><span class="git-tag">GIT · VISUAL LEARNING</span></div>`,
-  algolab:`<div class="cv-algo"><div class="al-bars"><i style="--a:55%;--b:15%;--d:0s"></i><i style="--a:25%;--b:25%;--d:.12s"></i><i style="--a:85%;--b:35%;--d:.24s"></i><i style="--a:40%;--b:40%;--d:.36s"></i><i style="--a:95%;--b:55%;--d:.48s"></i><i style="--a:15%;--b:70%;--d:.6s"></i><i style="--a:70%;--b:85%;--d:.72s"></i><i style="--a:35%;--b:95%;--d:.84s"></i></div><div class="al-msg"><b>85 &gt; 40</b> → swap · <em>O(n log n)</em></div><span class="al-tag">SORT · SEARCH · STEP BY STEP</span></div>`,
-  sqlplay:`<div class="cv-sql"><div class="sq-q"><b>SELECT</b> * <b>FROM</b> students <span class="w"><b>WHERE</b> age &gt; 15</span></div><div class="sq-t"><div><i></i><span>name</span><span>city</span><span>age</span></div><div class="n" style="--d:0.00s"><i>✗</i><span>Sara</span><span>Riyadh</span><span>15</span></div><div class="" style="--d:0.12s"><i>✓</i><span>Omar</span><span>Jeddah</span><span>16</span></div><div class="n" style="--d:0.24s"><i>✗</i><span>Lina</span><span>Dubai</span><span>15</span></div><div class="" style="--d:0.36s"><i>✓</i><span>Huda</span><span>Riyadh</span><span>16</span></div></div></div>`,
-  wordmap:`<div class="cv-wmap"><svg viewBox="0 0 400 225" preserveAspectRatio="none" aria-hidden="true"><line x1="200" y1="99" x2="62" y2="40" stroke="#3fcf94" style="--d:.1s"/><line x1="200" y1="99" x2="338" y2="40" stroke="#3fcf94" style="--d:.25s"/><line x1="200" y1="99" x2="48" y2="118" stroke="#6aa8f5" style="--d:.4s"/><line x1="200" y1="99" x2="352" y2="118" stroke="#6aa8f5" style="--d:.55s"/><line x1="200" y1="99" x2="88" y2="180" stroke="#b39cff" style="--d:.7s"/><line x1="200" y1="99" x2="312" y2="180" stroke="#b39cff" style="--d:.85s"/></svg><div class="hubc"><span>🎓</span>Education<small>التعليم</small></div><b class="wn" style="left:15.5%;top:18%;--c:#3fcf94;--d:.1s">school</b><b class="wn" style="left:84.5%;top:18%;--c:#3fcf94;--d:.25s">teacher</b><b class="wn" style="left:12%;top:52%;--c:#6aa8f5;--d:.4s">exam</b><b class="wn" style="left:88%;top:52%;--c:#6aa8f5;--d:.55s">library</b><b class="wn" style="left:22%;top:80%;--c:#b39cff;--d:.7s">curriculum</b><b class="wn" style="left:78%;top:80%;--c:#b39cff;--d:.85s">scholarship</b><span class="wm-tag">VOCABULARY · MIND MAPS</span></div>`,
-  portfolio:`<div class="cv-port"><div class="row"><div class="blk" style="--i:0;background:var(--red)">A</div><div class="blk" style="--i:1;background:var(--yellow)">B</div><div class="blk" style="--i:2;background:var(--green)">C</div><div class="blk" style="--i:3;background:var(--blue)">{ }</div></div></div>`
+  myplan:`<div class="cv cv-plan" style="--ac:#2fb38a"><span class="cv-what">📝 Lesson name in → full plan out</span><div class="pl-sheet"><div class="pl-h"></div><div class="pl-t">الخطة الأسبوعية — الحيوانات</div><div class="pl-grid">${['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'].map((d,k)=>`<div class="pl-day"><b>${d}</b>${[88,64,76,52,70,46,82].map((w,j)=>`<i style="--w:${w-(k*3)%15}%;--d:${(k*.18+j*.07).toFixed(2)}s"></i>`).join('')}</div>`).join('')}</div></div><div class="pl-out"><span style="background:#e8604c;--d:0s">PDF ⬇</span><span style="background:#2b579a;--d:.15s">Word ⬇</span><span style="background:#f4b740;color:#2b2340;--d:.3s">🖨 Print</span></div><span class="cv-tag">LESSON PLANS · WORKSHEETS</span></div>`,
+  kids:`<div class="cv cv-kids" style="--ac:#9a7be0"><span class="cv-what">🦉 Letters, reading & maths for kids</span><span class="kd-pl" style="left:8%;top:22%;--s:21%;--f:1.2rem;--pc:#2fae6a;--d:0s">أ ب</span><span class="kd-pl ring" style="left:31%;top:30%;--s:17%;--f:1rem;--pc:#e08a2c;--d:.5s">١٢٣</span><span class="kd-pl ring" style="left:12%;top:58%;--s:16%;--f:.95rem;--pc:#3d7ee8;--d:1s">Aa</span><span class="kd-pl" style="left:35%;top:62%;--s:12%;--f:.9rem;--pc:#c03a83;--d:1.5s">🎮</span><div class="kd-trace"><svg viewBox="0 0 120 100" aria-hidden="true"><path class="g" d="M14 46 C14 76 106 76 106 46"/><path class="t" d="M14 46 C14 76 106 76 106 46"/><circle class="dot" cx="60" cy="90" r="7"/></svg></div><span class="kd-star">⭐ +1</span><span class="cv-tag">KIDS · AR / EN · 3–12</span></div>`,
+  classboard:`<div class="cv cv-class" style="--ac:#f4b740"><span class="cv-what">🧑‍🏫 Classroom tools on the projector</span><div class="cb-timer"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg><b>02:30</b></div><div class="cb-pick"><div><span>🎲 Sara</span><span>🎲 Omar</span><span>🎉 Lina</span></div></div><div class="cb-noise">${[['#7dd3a8',40],['#7dd3a8',62],['#f4b740',78],['#ff8a73',92],['#7dd3a8',55]].map(([b,h],k)=>`<i style="--b:${b};--h:${h}%;--d:${k*.17}s"></i>`).join('')}</div><span class="cb-lbl">🔊 noise meter</span><span class="cv-tag">TIMER · PICKER · TEAMS</span></div>`,
+  mydigital:`<div class="cv cv-mdid" style="--ac:#5b9bff"><span class="cv-what">📊 Mining how users feel</span><div class="md-phone"><svg class="md-shield" viewBox="0 0 46 52" fill="none" stroke="#0d63fe" stroke-width="2.6" stroke-linecap="round"><path d="M23 3 L41 10 V25 C41 37 33 45 23 49 C13 45 5 37 5 25 V10 Z" fill="#e8f0ff"/><path d="M16 27a7 7 0 0 1 14 0v3"/><path d="M19.5 27a3.5 3.5 0 0 1 7 0v6"/><path d="M23 27v8"/><path d="M13 23a10 10 0 0 1 20 0"/></svg><b>MyDigital ID</b><small>User feedback</small><div class="md-bars"><i style="--bc:#16a34a;--w:90%;--d:0s"></i><i style="--bc:#f6c344;--w:60%;--d:-.8s"></i><i style="--bc:#ef4444;--w:40%;--d:-1.6s"></i></div></div><span class="md-bub b1">😊 Positive</span><span class="md-bub b2">😐 Neutral</span><span class="md-bub b3">😠 Negative</span><span class="md-tag">SENTIMENT · NLP</span></div>`,
+  gitsketch:`<div class="cv cv-git" style="--ac:#7dd3a8"><span class="cv-what">🌿 Type Git, watch the graph</span><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet"><path class="ge" d="M30 110H120"/><path class="ge" d="M120 110H210"/><path class="ge br late" d="M120 110C160 110 160 45 200 45H270"/><path class="ge late2" d="M210 110H360"/><path class="ge br late2" d="M270 45C315 45 315 110 360 110"/><g class="gn"><circle cx="30" cy="110" r="15"/><text x="30" y="110">C0</text></g><g class="gn"><circle cx="120" cy="110" r="15"/><text x="120" y="110">C1</text></g><g class="gn"><circle cx="210" cy="110" r="15"/><text x="210" y="110">C2</text></g><g class="gn br late"><circle cx="200" cy="45" r="15"/><text x="200" y="45">C3</text></g><g class="gn br late"><circle cx="270" cy="45" r="15"/><text x="270" y="45">C4</text></g><g class="gn late2"><circle cx="360" cy="110" r="15"/><text x="360" y="110">C5</text></g><g class="gl late"><rect x="240" y="8" width="62" height="20" rx="7"/><text x="271" y="18">feature</text></g><g class="gl head late2"><rect x="322" y="62" width="76" height="20" rx="7"/><text x="360" y="72">HEAD→main</text></g></svg><div class="term"><b>main $</b> git merge feature<i></i></div><span class="git-tag">GIT · VISUAL LEARNING</span></div>`,
+  algolab:`<div class="cv cv-algo" style="--ac:#f4b740"><span class="cv-what">📶 Algorithms step by step</span><div class="al-bars"><i style="--a:55%;--b:15%;--d:0s"></i><i style="--a:25%;--b:25%;--d:.12s"></i><i style="--a:85%;--b:35%;--d:.24s"></i><i style="--a:40%;--b:40%;--d:.36s"></i><i style="--a:95%;--b:55%;--d:.48s"></i><i style="--a:15%;--b:70%;--d:.6s"></i><i style="--a:70%;--b:85%;--d:.72s"></i><i style="--a:35%;--b:95%;--d:.84s"></i></div><div class="al-msg"><b>85 &gt; 40</b> → swap · <em>O(n log n)</em></div><span class="al-tag">SORT · SEARCH · STEP BY STEP</span></div>`,
+  sqlplay:`<div class="cv cv-sql" style="--ac:#ff9e64"><span class="cv-what">🗄️ Queries run row by row</span><div class="sq-q"><b>SELECT</b> * <b>FROM</b> students <span class="w"><b>WHERE</b> age &gt; 15</span></div><div class="sq-t" style="top:34%"><div><i></i><span>name</span><span>city</span><span>age</span></div><div class="n" style="--d:0.00s"><i>✗</i><span>Sara</span><span>Riyadh</span><span>15</span></div><div class="" style="--d:0.12s"><i>✓</i><span>Omar</span><span>Jeddah</span><span>16</span></div><div class="n" style="--d:0.24s"><i>✗</i><span>Lina</span><span>Dubai</span><span>15</span></div><div class="" style="--d:0.36s"><i>✓</i><span>Huda</span><span>Riyadh</span><span>16</span></div></div><span class="cv-tag">SQL · STEP BY STEP</span></div>`,
+  wordmap:`<div class="cv cv-wmap" style="--ac:#6aa8f5"><span class="cv-what">🧠 Words as mind maps</span><svg viewBox="0 0 400 225" preserveAspectRatio="none" aria-hidden="true"><line x1="200" y1="99" x2="62" y2="40" stroke="#3fcf94" style="--d:.1s"/><line x1="200" y1="99" x2="338" y2="40" stroke="#3fcf94" style="--d:.25s"/><line x1="200" y1="99" x2="48" y2="118" stroke="#6aa8f5" style="--d:.4s"/><line x1="200" y1="99" x2="352" y2="118" stroke="#6aa8f5" style="--d:.55s"/><line x1="200" y1="99" x2="88" y2="180" stroke="#b39cff" style="--d:.7s"/><line x1="200" y1="99" x2="312" y2="180" stroke="#b39cff" style="--d:.85s"/></svg><div class="hubc"><span>🎓</span>Education<small>التعليم</small></div><b class="wn" style="left:15.5%;top:18%;--c:#3fcf94;--d:.1s">school</b><b class="wn" style="left:84.5%;top:18%;--c:#3fcf94;--d:.25s">teacher</b><b class="wn" style="left:12%;top:52%;--c:#6aa8f5;--d:.4s">exam</b><b class="wn" style="left:88%;top:52%;--c:#6aa8f5;--d:.55s">library</b><b class="wn" style="left:22%;top:80%;--c:#b39cff;--d:.7s">curriculum</b><b class="wn" style="left:78%;top:80%;--c:#b39cff;--d:.85s">scholarship</b><span class="wm-tag">VOCABULARY · MIND MAPS</span></div>`,
+  portfolio:`<div class="cv cv-port" style="--ac:#ef6f6c"><span class="cv-what">🧩 Classroom meets code</span><div class="row"><div class="blk" style="--i:0;background:var(--red)">A</div><div class="blk" style="--i:1;background:var(--yellow)">B</div><div class="blk" style="--i:2;background:var(--green)">C</div><div class="blk" style="--i:3;background:var(--blue)">{ }</div></div><div class="pf-code">shadha.build(<em>"something kind"</em>)</div><span class="cv-tag">PORTFOLIO · MOTION</span></div>`
 };
 const pc=['var(--purple)','var(--blue)','var(--green)','var(--red)','var(--yellow)'];
 PROJECTS.forEach((p,i)=>{
-  const el=document.createElement('article'); el.className='hcard'; el.style.setProperty('--c',pc[i%pc.length]);
+  const el=document.createElement('article'); el.className='prow'; el.style.setProperty('--c',pc[i%pc.length]);
+  const name=p.title.replace(/<[^>]+>/g,'');
   const pts=p.points?`<details><summary>What I did</summary><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'';
   const title=p.link?`<a class="plink" href="${p.link}" target="_blank" rel="noopener">${p.title} <span>↗</span></a>`:p.title;
-  el.innerHTML=`<div class="hc-top"><span class="hc-num">${String(i+1).padStart(2,'0')}</span><div class="hc-title"><h3>${title}</h3><span class="hc-cat">${p.category||''}</span></div></div>
-    <div class="hc-tools"><b>Tools and features</b><p>${p.stack.join(', ')}</p></div>
-    <div class="hc-cover">${(()=>{const name=p.title.replace(/<[^>]+>/g,""),inner=COVERS[p.cover]||(p.image?`<img src="${p.image}" alt="Screenshot of ${name}" loading="lazy">`:'');return p.link&&inner?`<a class="hc-link" href="${p.link}" target="_blank" rel="noopener" aria-label="Open ${name}">${inner}</a>`:inner})()}</div><p class="hc-desc">${p.desc}</p>${pts}`;
+  const inner=COVERS[p.cover]||'';
+  const cover=p.link&&inner?`<a class="hc-link" href="${p.link}" target="_blank" rel="noopener" aria-label="Open ${name}">${inner}</a>`:inner;
+  el.innerHTML=`<div class="hc-cover">${cover}</div>
+    <div class="p-body"><div class="p-meta"><span class="hc-num">${String(i+1).padStart(2,'0')}</span><span class="hc-cat">${p.category||''}</span></div>
+    <h3>${title}</h3><p class="hc-desc">${p.desc}</p><div class="p-stack">${p.stack.map(t=>`<span>${t}</span>`).join('')}</div>${pts}</div>`;
   projGrid.appendChild(el);
 });
-projGrid.insertAdjacentHTML('beforeend','<article class="hcard more"><div class="plus">＋</div><b>Next project loading…</b><span>New builds land here.</span></article>');
+projGrid.insertAdjacentHTML('beforeend','<div class="prow more"><div class="plus">＋</div><div><b>Next project loading…</b><br><span>New builds land here.</span></div></div>');
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -875,12 +929,9 @@ if(!reduce){
 
 /* ===== sections + pinned scenes ===== */
 const pages=[...document.querySelectorAll('.page')], links=[...document.querySelectorAll('nav ul a')], prog=document.getElementById('progress');
-const intro=document.getElementById('intro'), hpage=document.getElementById('projects'), hpin=document.getElementById('hpin'), cards=[...projGrid.children];
-let hExtra=0;
+const intro=document.getElementById('intro');
 function sizeScenes(){
   intro.style.height=(innerHeight*2.3)+'px';
-  const cs=getComputedStyle(hpin), inner=hpin.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  hExtra=Math.max(0,projGrid.scrollWidth-inner); hpage.style.height=(innerHeight+hExtra)+'px';
 }
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
 pages.forEach(p=>io.observe(p));
@@ -894,11 +945,6 @@ function onScroll(){
   /* intro: light the words one by one */
   const ir=intro.getBoundingClientRect(), ip=reduce?1:clamp(-ir.top/(intro.offsetHeight-vh)*1.25+.08);
   const lit=Math.round(ip*sayWords.length); sayWords.forEach((w,i)=>w.classList.toggle('on',i<lit));
-  /* projects: move the track sideways */
-  const hr=hpage.getBoundingClientRect(), hp=hExtra?clamp(-hr.top/hExtra):0;
-  projGrid.style.transform=`translateX(${(-hp*hExtra).toFixed(1)}px)`; hprogBar.style.transform=`scaleX(${hp})`;
-  if(!reduce)cards.forEach(c=>{const r=c.getBoundingClientRect(),off=(r.left+r.width/2-vw/2)/vw,d=Math.min(1,Math.abs(off));
-    c.style.transform=`scale(${(1-d*.1).toFixed(3)}) rotate(${(off*-3).toFixed(2)}deg)`;c.style.opacity=(1-d*.55).toFixed(2)});
   if(cur==='intro')cur='home';
   links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+cur));
 }
@@ -908,7 +954,7 @@ const relayout=()=>{sizeScenes();onScroll();if(window.ScrollTrigger)ScrollTrigge
 addEventListener('resize',relayout); relayout();
 if(document.fonts)document.fonts.ready.then(relayout);
 addEventListener('load',relayout);
-document.querySelectorAll('.hcard details').forEach(d=>d.addEventListener('toggle',relayout));
+document.querySelectorAll('.prow details').forEach(d=>d.addEventListener('toggle',()=>window.ScrollTrigger&&ScrollTrigger.refresh()));
 
 /* ===== smooth scroll: Lenis driven by GSAP's ticker, synced with ScrollTrigger ===== */
 let lenis=null;
@@ -934,6 +980,11 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
     const inner=[...p.children].filter(c=>!c.classList.contains('floaters'));
     if(i<pages.length-1)gsap.to(inner,{opacity:.45,y:-40,ease:'none',
       scrollTrigger:{trigger:p,start:'bottom 70%',end:'bottom top',scrub:.6}});
+  });
+  document.querySelectorAll('.prow:not(.more)').forEach((r,i)=>{
+    const side=i%2?1:-1;
+    gsap.from(r.querySelector('.hc-cover'),{x:50*side,y:30,rotate:2*side,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 82%'}});
+    gsap.from(r.querySelectorAll('.p-body > *'),{y:22,opacity:0,duration:.7,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:r,start:'top 80%'}});
   });
   addEventListener('load',()=>ScrollTrigger.refresh());
 }
