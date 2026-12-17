@@ -347,25 +347,47 @@ main{position:relative}
 .reveal.in .sec-head h2 .ch{opacity:1;transform:none;filter:none}
 .reveal .sec-head h2{opacity:1!important;transform:none!important}
 
-/* ===== projects: one after another, cover beside text, alternating sides ===== */
-.plist{display:flex;flex-direction:column;gap:clamp(56px,8vw,104px);margin-top:10px}
-.prow{display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(22px,4vw,52px);align-items:center}
-.prow:nth-child(even) .hc-cover{order:2}
-.p-body{display:flex;flex-direction:column;gap:12px;min-width:0}
-.p-meta{display:flex;align-items:center;gap:14px}
-.hc-num{font:700 clamp(2.4rem,5vw,3.4rem)/1 Fredoka,sans-serif;color:var(--c,var(--purple))}
-.hc-cat{font:700 .72rem "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);border:1.5px solid var(--line);border-radius:999px;padding:3px 10px}
-.p-body h3{font-size:clamp(1.2rem,2.2vw,1.5rem);line-height:1.25}
-.hc-desc{color:var(--ink-soft);font-size:.98rem}
-.p-stack{display:flex;flex-wrap:wrap;gap:6px}
-.p-stack span{font:600 .72rem "JetBrains Mono",monospace;border:1.5px solid var(--line);border-radius:8px;padding:2px 8px;background:var(--card)}
-.hc-cover{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;border:2px solid var(--ink);box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.3,1.4,.5,1),box-shadow .3s}
-.hc-cover:hover{transform:translateY(-6px) rotate(-.8deg);box-shadow:0 16px 0 rgba(43,35,64,.14)}
-.prow:nth-child(even) .hc-cover:hover{transform:translateY(-6px) rotate(.8deg)}
-.hc-cover a{display:block;position:relative;width:100%;height:100%;color:inherit;text-decoration:none}
-.prow.more{display:flex;justify-content:center;align-items:center;gap:14px;border:2px dashed var(--line);border-radius:22px;padding:26px;color:var(--ink-soft);text-align:center}
-.prow.more .plus{font:600 2rem Fredoka,sans-serif;width:56px;height:56px;border:2px dashed var(--ink-soft);border-radius:16px;display:grid;place-items:center}
-@media (max-width:860px){.prow{grid-template-columns:1fr}.prow:nth-child(even) .hc-cover{order:0}}
+/* ===== projects: small cards in a grid, like the certificates ===== */
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.pcard{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-5px) rotate(-.6deg);box-shadow:0 12px 0 rgba(43,35,64,.14)}
+.pcard:nth-child(even):hover{transform:translateY(-5px) rotate(.6deg)}
+.pcard:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pcard .hc-cover{border:none;border-bottom:2px solid var(--ink);border-radius:0;box-shadow:none}
+.pcard .p-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcard .p-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcard .hc-num{font:700 1.25rem/1 Fredoka,sans-serif;color:var(--c,var(--purple))}
+.pcard .hc-cat{font:700 .6rem "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.pcard h3{font-size:1rem;line-height:1.3;text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:4px}
+.pcard .hc-desc{font-size:.85rem;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .p-foot{margin-top:auto;display:flex;justify-content:flex-end;font-size:.82rem;font-weight:800}
+.pcard.more{cursor:default;border-style:dashed;box-shadow:none;align-items:center;justify-content:center;text-align:center;color:var(--ink-soft);padding:24px;min-height:220px;gap:6px}
+.pcard.more:hover{transform:none}
+.pcard.more .plus{font:600 2rem Fredoka,sans-serif;width:56px;height:56px;border:2px dashed var(--ink-soft);border-radius:16px;display:grid;place-items:center}
+
+.hc-cover{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:18px;border:2px solid var(--ink)}
+/* covers are drawn at 520×325 and scaled to whatever size the card has */
+.cv-scale{position:absolute;left:0;top:0;width:520px;height:325px;transform-origin:0 0;transform:scale(var(--k,1))}
+
+/* project details window */
+#projDialog{max-width:min(760px,94vw);width:760px}
+#projDialog .pd-body{padding:4px 22px 22px;display:flex;flex-direction:column;gap:12px}
+#projDialog .hc-cover{margin:0 22px;border-radius:16px}
+#projDialog .pd-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#projDialog .pd-meta .hc-num{font:700 1.6rem/1 Fredoka,sans-serif;color:var(--c,var(--purple))}
+#projDialog .pd-meta .hc-cat{font:700 .68rem "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);border:1.5px solid var(--line);border-radius:999px;padding:3px 10px}
+#projDialog h3{font-size:1.3rem;line-height:1.3}
+#projDialog .hc-desc{color:var(--ink-soft)}
+#projDialog .p-stack{display:flex;flex-wrap:wrap;gap:6px}
+#projDialog .p-stack span{font:600 .72rem "JetBrains Mono",monospace;border:1.5px solid var(--line);border-radius:8px;padding:2px 8px}
+#projDialog ul{margin:0 0 0 20px;color:var(--ink-soft);font-size:.95rem}
+#projDialog li{margin-bottom:5px}
+#projDialog .pd-open{align-self:flex-start}
+dialog[open]{animation:dlgIn .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+dialog::backdrop{animation:bdIn .3s ease}
+@keyframes bdIn{from{opacity:0}}
 
 /* ===== one cover style for every project ===== */
 .hc-cover .cv{position:absolute;inset:0;overflow:hidden;color:#e7ecf3;
@@ -690,7 +712,7 @@ html.lenis,html.lenis body{height:auto}
 
   <!-- PROJECTS -->
   <section id="projects" class="page reveal" data-name="Projects">
-    <div class="sec-head"><span class="num">05</span><h2>My Projects</h2><p>Apps I designed and built: most of them are live, so click a cover or a title to try it.</p></div>
+    <div class="sec-head"><span class="num">05</span><h2>My Projects</h2><p>Apps I designed and built. Click a project to see what it does and open it.</p></div>
     <div class="plist" id="projGrid"></div>
   </section>
 
@@ -709,6 +731,11 @@ html.lenis,html.lenis body{height:auto}
   </section>
 </main>
 
+<dialog id="projDialog" aria-labelledby="pdTitle">
+  <div class="bar"><b>Project</b><button class="x" id="pdClose" aria-label="Close">✕</button></div>
+  <div class="hc-cover" id="pdCover"></div>
+  <div class="pd-body" id="pdBody"></div>
+</dialog>
 <dialog id="certDialog" aria-labelledby="certTitle">
   <div class="bar"><b id="certTitle"></b><button class="x" id="certClose" aria-label="Close">✕</button></div>
   <img id="certImg" alt="">
@@ -833,19 +860,37 @@ const COVERS={
   portfolio:`<div class="cv cv-port" style="--ac:#ef6f6c"><span class="cv-what">🧩 Classroom meets code</span><div class="row"><div class="blk" style="--i:0;background:var(--red)">A</div><div class="blk" style="--i:1;background:var(--yellow)">B</div><div class="blk" style="--i:2;background:var(--green)">C</div><div class="blk" style="--i:3;background:var(--blue)">{ }</div></div><div class="pf-code">shadha.build(<em>"something kind"</em>)</div><span class="cv-tag">PORTFOLIO · MOTION</span></div>`
 };
 const pc=['var(--purple)','var(--blue)','var(--green)','var(--red)','var(--yellow)'];
-PROJECTS.forEach((p,i)=>{
-  const el=document.createElement('article'); el.className='prow'; el.style.setProperty('--c',pc[i%pc.length]);
+/* fit each 520×325 cover drawing to its box */
+const fitCover=box=>{const s=box.querySelector('.cv-scale');if(s)s.style.setProperty('--k',(box.clientWidth/520).toFixed(4))};
+const coverRO=new ResizeObserver(es=>es.forEach(e=>fitCover(e.target)));
+const coverHTML=p=>`<div class="cv-scale">${COVERS[p.cover]||''}</div>`;
+const pdDlg=document.getElementById('projDialog');
+function openProject(p,i){
   const name=p.title.replace(/<[^>]+>/g,'');
-  const pts=p.points?`<details><summary>What I did</summary><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul></details>`:'';
-  const title=p.link?`<a class="plink" href="${p.link}" target="_blank" rel="noopener">${p.title} <span>↗</span></a>`:p.title;
-  const inner=COVERS[p.cover]||'';
-  const cover=p.link&&inner?`<a class="hc-link" href="${p.link}" target="_blank" rel="noopener" aria-label="Open ${name}">${inner}</a>`:inner;
-  el.innerHTML=`<div class="hc-cover">${cover}</div>
+  pdDlg.style.setProperty('--c',pc[i%pc.length]);
+  pdCover.innerHTML=p.link?`<a href="${p.link}" target="_blank" rel="noopener" aria-label="Open ${name}">${coverHTML(p)}</a>`:coverHTML(p);
+  pdBody.innerHTML=`<div class="pd-meta"><span class="hc-num">${String(i+1).padStart(2,'0')}</span><span class="hc-cat">${p.category||''}</span></div>
+    <h3 id="pdTitle">${p.link?`<a class="plink" href="${p.link}" target="_blank" rel="noopener">${p.title} <span>↗</span></a>`:p.title}</h3>
+    <p class="hc-desc">${p.desc}</p><div class="p-stack">${p.stack.map(t=>`<span>${t}</span>`).join('')}</div>
+    ${p.points?`<b>What I did</b><ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+    ${p.link?`<a class="btn primary pd-open" href="${p.link}" target="_blank" rel="noopener">Open ${name.split(' (')[0].split(' —')[0]} <span class="arr">↗</span></a>`:''}`;
+  pdDlg.showModal(); fitCover(pdCover); coverRO.observe(pdCover);
+  try{lenis&&lenis.stop()}catch(e){}
+}
+pdClose.onclick=()=>pdDlg.close();
+pdDlg.addEventListener('click',e=>{if(e.target===pdDlg)pdDlg.close()});
+pdDlg.addEventListener('close',()=>{try{lenis&&lenis.start()}catch(e){}});
+PROJECTS.forEach((p,i)=>{
+  const el=document.createElement('button'); el.className='pcard'; el.type='button'; el.style.setProperty('--c',pc[i%pc.length]);
+  el.setAttribute('aria-label','Project details: '+p.title.replace(/<[^>]+>/g,''));
+  el.innerHTML=`<div class="hc-cover">${coverHTML(p)}</div>
     <div class="p-body"><div class="p-meta"><span class="hc-num">${String(i+1).padStart(2,'0')}</span><span class="hc-cat">${p.category||''}</span></div>
-    <h3>${title}</h3><p class="hc-desc">${p.desc}</p><div class="p-stack">${p.stack.map(t=>`<span>${t}</span>`).join('')}</div>${pts}</div>`;
+    <h3>${p.title}</h3><p class="hc-desc">${p.desc}</p><span class="p-foot">Details ↗</span></div>`;
+  el.onclick=()=>openProject(p,i);
   projGrid.appendChild(el);
+  const box=el.querySelector('.hc-cover'); coverRO.observe(box); fitCover(box);
 });
-projGrid.insertAdjacentHTML('beforeend','<div class="prow more"><div class="plus">＋</div><div><b>Next project loading…</b><br><span>New builds land here.</span></div></div>');
+projGrid.insertAdjacentHTML('beforeend','<div class="pcard more"><div class="plus">＋</div><b>Next project loading…</b><span>New builds land here.</span></div>');
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -954,7 +999,7 @@ const relayout=()=>{sizeScenes();onScroll();if(window.ScrollTrigger)ScrollTrigge
 addEventListener('resize',relayout); relayout();
 if(document.fonts)document.fonts.ready.then(relayout);
 addEventListener('load',relayout);
-document.querySelectorAll('.prow details').forEach(d=>d.addEventListener('toggle',()=>window.ScrollTrigger&&ScrollTrigger.refresh()));
+
 
 /* ===== smooth scroll: Lenis driven by GSAP's ticker, synced with ScrollTrigger ===== */
 let lenis=null;
@@ -981,11 +1026,9 @@ if(window.gsap&&window.ScrollTrigger&&!reduce){
     if(i<pages.length-1)gsap.to(inner,{opacity:.45,y:-40,ease:'none',
       scrollTrigger:{trigger:p,start:'bottom 70%',end:'bottom top',scrub:.6}});
   });
-  document.querySelectorAll('.prow:not(.more)').forEach((r,i)=>{
-    const side=i%2?1:-1;
-    gsap.from(r.querySelector('.hc-cover'),{x:50*side,y:30,rotate:2*side,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 82%'}});
-    gsap.from(r.querySelectorAll('.p-body > *'),{y:22,opacity:0,duration:.7,stagger:.07,ease:'power2.out',scrollTrigger:{trigger:r,start:'top 80%'}});
-  });
+  gsap.set('.pcard',{opacity:0,y:36});
+  ScrollTrigger.batch('.pcard',{start:'top 90%',once:true,
+    onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:.7,ease:'power3.out',stagger:.08,clearProps:'transform'})});
   addEventListener('load',()=>ScrollTrigger.refresh());
 }
 
